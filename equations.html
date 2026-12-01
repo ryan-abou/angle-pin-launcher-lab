@@ -29,8 +29,7 @@ h2{font-family:var(--display);font-weight:600;font-size:23px;letter-spacing:.03e
 h3{font:600 13px/1.2 var(--body);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 p{margin:6px 0}
 .eq{font:500 14.5px/1.6 var(--mono);background:#f4f7f8;border-left:3px solid var(--pin);padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:pre}
-.where{font-size:13px;color:var(--muted)}
-.where code,code{font:400 12.5px var(--mono);background:#f4f7f8;padding:1px 4px;border-radius:3px}
+code{font:400 12.5px var(--mono);background:#f4f7f8;padding:1px 4px;border-radius:3px}
 ol.steps{margin:6px 0;padding-left:22px}
 ol.steps li{margin:6px 0}
 .toc{columns:2;column-gap:28px;margin:6px 0 0;padding-left:20px}
@@ -44,7 +43,6 @@ td.n{font-family:var(--mono);white-space:nowrap}
 <header>
   <p><a href="index.html">&larr; Back to the simulation</a></p>
   <h1>Equations and derivations</h1>
-  <p>Every physics function in the simulation, the equation behind it, where it appears in <code>index.html</code>, and how the equation is derived. The simulation ignores air resistance, so every flight equation comes from a constant downward acceleration of g.</p>
 </header>
 
 <main>
@@ -68,7 +66,7 @@ td.n{font-family:var(--mono);white-space:nowrap}
 <section class="card" id="symbols">
   <h2>Symbols and constants</h2>
   <table>
-    <tr><td class="n">g = 10 m/s²</td><td>Gravitational acceleration, rounded from 9.8 (variable <code>g</code>).</td></tr>
+    <tr><td class="n">g = 10 m/s²</td><td>Gravitational acceleration.</td></tr>
     <tr><td class="n">m</td><td>Balloon mass in kg (slider).</td></tr>
     <tr><td class="n">k</td><td>Band stiffness in N/m (slider, 40 to 200).</td></tr>
     <tr><td class="n">x</td><td>Pullback distance along the rail in m (slider). The stretch of the bands at the moment of release.</td></tr>
@@ -81,16 +79,14 @@ td.n{font-family:var(--mono);white-space:nowrap}
 
 <section class="card" id="gravity">
   <h2>1. Gravity and weight</h2>
-  <div class="eq">g = G·M / R² ≈ 9.8 m/s²  (used as 10 m/s²)
+  <div class="eq">g = G·M / R²
 W = m·g</div>
-  <p class="where">Code: <code>var g = 10</code>; weight in <code>fillReadouts</code> and the Weight arrow.</p>
   <h3>Derivation</h3>
   <ol class="steps">
     <li>Newton's law of gravitation gives the pull between Earth (mass M) and the balloon (mass m) a distance r apart: F = G·M·m / r².</li>
     <li>Near the surface, r stays within a few meters of Earth's radius R, so r ≈ R is constant over the whole flight. Then F = m·(G·M / R²).</li>
     <li>The bracket is the same for every object, so it is named g. That gives F = m·g, which is the weight W.</li>
     <li>By Newton's second law (F = m·a), the acceleration caused by this force is a = F / m = g, downward. Mass cancels, so every balloon falls the same way.</li>
-    <li>With G = 6.67×10⁻¹¹ N·m²/kg², M = 5.97×10²⁴ kg and R = 6.37×10⁶ m, g = 9.8 m/s². The simulation rounds this to 10 m/s² to keep the arithmetic clean (about 2% high).</li>
   </ol>
 </section>
 
@@ -98,20 +94,17 @@ W = m·g</div>
   <h2>2. Pullback and band force</h2>
   <div class="eq">F_band = k·s
 F_band at full pullback = k·x</div>
-  <p class="where">Code: <code>fb = s.k*s.x</code> in <code>fillReadouts</code>; <code>bandN = s.k*pull</code> for the Band arrow while loading and releasing.</p>
   <h3>Derivation</h3>
   <ol class="steps">
     <li>This one is a model, not a derived result. Hooke's law says that for small stretches, the restoring force of an elastic object is proportional to how far it is stretched: F = −k·s. The minus sign only says the force points back toward rest length.</li>
     <li>The size of the force is F = k·s. The constant k is the stiffness: the force per meter of stretch.</li>
     <li>It can be measured: hang a known weight m·g from the band, measure the stretch, and k = m·g / s. A line through force-against-stretch data has slope k.</li>
-    <li>Real rubber bands deviate from a straight line at large stretches, which is why k is listed as an estimate until it is measured on the real launcher.</li>
   </ol>
 </section>
 
 <section class="card" id="elastic">
   <h2>3. Elastic energy in the bands</h2>
   <div class="eq">E_el = ½·k·s²</div>
-  <p class="where">Code: <code>Eel: 0.5*k*x*x</code> in <code>computeShot</code>; <code>live.Eel</code> for the energy bar.</p>
   <h3>Derivation</h3>
   <ol class="steps">
     <li>Energy stored equals the work done stretching the bands. Work is force times distance, but the force grows as the bands stretch, so add up small pieces: dW = F·ds = k·s·ds.</li>
@@ -123,7 +116,6 @@ F_band at full pullback = k·x</div>
 <section class="card" id="gpe">
   <h2>4. Gravitational energy</h2>
   <div class="eq">E_g = m·g·y</div>
-  <p class="where">Code: <code>live.G = s.m*g*live.y</code>; the <code>m·g·x·sinθ</code> term in <code>computeShot</code>.</p>
   <h3>Derivation</h3>
   <ol class="steps">
     <li>Lifting a balloon at steady speed needs an upward force equal to its weight, m·g.</li>
@@ -136,7 +128,6 @@ F_band at full pullback = k·x</div>
   <h2>5. Launch speed (energy method)</h2>
   <div class="eq">½·k·x² = ½·m·v₀² + m·g·x·sinθ
 v₀ = √( k·x²/m − 2·g·x·sinθ )</div>
-  <p class="where">Code: <code>v0 = Math.sqrt(k*x*x/m - 2*g*x*Math.sin(th))</code> in <code>computeShot</code>.</p>
   <h3>Derivation</h3>
   <ol class="steps">
     <li>The system is the balloon plus the bands. Once the pouch is released, only the band force and gravity do work, so total energy is conserved (no friction, no air resistance).</li>
@@ -155,7 +146,6 @@ s(t) = s_e + A·cos(ω·t)
 ω = √(k/m)      s_e = m·g·sinθ / k      A = x − s_e
 t_push = arccos( −s_e / A ) / ω
 launches only if x > 2·s_e</div>
-  <p class="where">Code: <code>w</code>, <code>se</code>, <code>A</code>, <code>tS</code> in <code>computeShot</code>; <code>stroke()</code> drives the Release animation.</p>
   <h3>Derivation</h3>
   <ol class="steps">
     <li>Along the rail, two forces act on the balloon: the band pulls it forward with k·s, and the part of its weight along the rail pulls it back with m·g·sinθ (the component of m·g along a slope at angle θ).</li>
@@ -178,7 +168,6 @@ t_air = ( v_y + √(v_y² + 2·g·h) ) / g
 R = vₓ·t_air
 Peak = h + v_y² / (2·g)
 v_land = √( vₓ² + (v_y − g·t_air)² )</div>
-  <p class="where">Code: <code>vx</code>, <code>vy</code>, <code>tF</code>, <code>R</code>, <code>peak</code>, <code>vL</code> in <code>computeShot</code>; the live path plot.</p>
   <h3>Derivation</h3>
   <ol class="steps">
     <li>Split the launch velocity into components. The rail is at angle θ, so v₀ has horizontal part v₀·cosθ and vertical part v₀·sinθ.</li>
@@ -197,10 +186,9 @@ v_land = √( vₓ² + (v_y − g·t_air)² )</div>
   <div class="eq">p = m·v
 J = F_avg·Δt = Δp = m·v₀
 F_avg = m·v₀ / t_push</div>
-  <p class="where">Code: <code>r-p0</code>, <code>r-pl</code>, <code>r-favg</code> in <code>fillReadouts</code>.</p>
   <h3>Derivation</h3>
   <ol class="steps">
-    <li>Newton's second law, written the way he originally wrote it: F_net = dp/dt, where p = m·v. For constant mass this reduces to F = m·a.</li>
+    <li>Newton's second law: F_net = dp/dt, where p = m·v. For constant mass this reduces to F = m·a.</li>
     <li>Multiply both sides by dt and add up over the push: ∫F_net dt = Δp. The left side is defined as the impulse J.</li>
     <li>If we replace the changing force with its average, J = F_avg·Δt.</li>
     <li>The balloon starts at rest and leaves the pouch at v₀, so Δp = m·v₀ − 0. With Δt = t_push from section 6: F_avg = m·v₀ / t_push.</li>
@@ -214,14 +202,13 @@ F_avg = m·v₀ / t_push</div>
 Miss = √( (lx − R_target)² + lz² )
 Spread σ = √( Σ(Rᵢ − R̄)² / (n − 1) )
 z = √(−2·ln u₁) · cos(2π·u₂)</div>
-  <p class="where">Code: <code>lx</code>, <code>lz</code> in <code>computeShot</code>; miss and spread in the accuracy-test table; <code>gauss()</code> in the random wobble.</p>
-  <h3>Derivation and meaning</h3>
+  <h3>Derivation</h3>
   <ol class="steps">
     <li>A left/right aim error φ rotates the landing point away from the aim line. Polar-to-Cartesian conversion gives the forward distance R·cosφ and sideways distance R·sinφ.</li>
     <li>The target sits at forward distance R_target on the aim line, so the miss is the straight-line distance between two points, from the Pythagorean theorem.</li>
     <li>Spread is the sample standard deviation of the landing distances: the typical size of the gap between a shot and the average R̄. It divides by n − 1 instead of n because R̄ is estimated from the same data (Bessel's correction).</li>
     <li>Human error in angle, aim and pullback is modeled as a bell curve around the setting. The Box-Muller transform turns two uniform random numbers u₁ and u₂ (between 0 and 1) into one normally distributed number z with mean 0 and standard deviation 1. It works because a 2D bell curve is circularly symmetric: the radius of a random point follows √(−2·ln u₁), and its angle is uniform, 2π·u₂. Taking the x-coordinate gives the cosine.</li>
-    <li>That z is multiplied by the wobble size (for example ±5° handheld, ±0.5° pinned) so a handheld launcher scatters more than the pinned one. The random generator is seeded, so results repeat between page loads.</li>
+    <li>That z is multiplied by the wobble size (for example ±5° handheld, ±0.5° pinned) so a handheld launcher scatters more than the pinned one.</li>
   </ol>
 </section>
 
