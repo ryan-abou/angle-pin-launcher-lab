@@ -19,6 +19,10 @@ Live site: https://ryan-abou.github.io/angle-pin-launcher-lab/
 - Flight: `x = v₀·cosθ·t`, `y = h + v₀·sinθ·t − ½·g·t²`, with g = 10 m/s²
 - Momentum: `p = m·v`, impulse `J = F_avg·Δt = Δp`
 
+Every equation, where it is used in the code, and how it is derived: [equations.html](equations.html) (live: https://ryan-abou.github.io/angle-pin-launcher-lab/equations.html).
+
+Band stiffness slider range: 40 to 200 N/m.
+
 ## Assumptions
 
 - No air resistance.
