@@ -82,6 +82,12 @@ th.h{color:var(--hand)} th.p{color:var(--pin)}
 .formulas h3:first-child{margin-top:0}
 .formulas p{margin:0 0 4px;font:400 14px/1.5 var(--mono);overflow-x:auto;white-space:nowrap}
 ul.plain{margin:0;padding-left:18px;display:grid;gap:4px}
+ol.steps{margin:6px 0 0;padding-left:22px;display:grid;gap:6px}
+.notes p{margin:6px 0}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:500}
+details table{font-size:13px}
+details td{height:28px}
 .cards{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:620px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:960px){
@@ -154,6 +160,7 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px}
 
     <section class="card" id="panel-compare" hidden>
       <h2>Accuracy test</h2>
+      <p class="note">Fires 20 shots from each launcher at the same settings and compares where they land. The pinned launcher has a small fixed error of 0.5° and 0.5 cm.</p>
       <div class="row"><label for="w-ang">Handheld angle wobble <output id="o-wang"></output></label><input type="range" id="w-ang" min="0" max="10" step="0.5" value="5"></div>
       <div class="row"><label for="w-aim">Handheld left/right wobble <output id="o-waim"></output></label><input type="range" id="w-aim" min="0" max="10" step="0.5" value="4"></div>
       <div class="row"><label for="w-pull">Handheld pullback error <output id="o-wpull"></output></label><input type="range" id="w-pull" min="0" max="10" step="0.5" value="4"></div>
@@ -239,6 +246,121 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px}
   </section>
 
   <section class="notes">
+    <div class="card" id="goal">
+      <h2>Goal</h2>
+      <p><b>Problem.</b> The original launcher is held by three people. Two hold the handles and one pulls the pouch back. Nobody can repeat the same angle, aim or pullback every time, so the balloons land in different places.</p>
+      <p><b>Fix.</b> The modified launcher sits on a base. A pin locks the rail at a set angle, and a meter stick sets the pullback. Every shot starts the same way, so the balloons should land close together.</p>
+    </div>
+
+    <div class="card" id="inspiration">
+      <h2>Inspiration</h2>
+      <p>A catapult. A catapult is built on a fixed frame, so every shot starts from the same position. The bands store energy and release it, like the spring or rope in a catapult.</p>
+      <p>We use the same idea. The base and support post replace the people holding the handles. The pin holds the rail at 0°, 30°, 45°, 60° or 90°.</p>
+    </div>
+
+    <div class="card" id="roles">
+      <h2>Roles of the four topics</h2>
+      <div class="cards">
+        <div>
+          <h3>Kinematics</h3>
+          <ul class="plain">
+            <li><b>Goal:</b> predicts where the balloon lands from its launch speed and angle.</li>
+            <li><b>Inspiration:</b> a catapult's angle sets how far it throws.</li>
+            <li><b>Procedure:</b> we measure the landing distance and the sideways miss.</li>
+            <li><b>Blueprint:</b> the angle pin and plate set the angle.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Forces</h3>
+          <ul class="plain">
+            <li><b>Goal:</b> the same pullback gives the same band force every shot.</li>
+            <li><b>Inspiration:</b> a catapult is pulled back to the same stop each time.</li>
+            <li><b>Procedure:</b> we pull back to the same meter stick reading.</li>
+            <li><b>Blueprint:</b> the elastic bands and the meter stick.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Energy</h3>
+          <ul class="plain">
+            <li><b>Goal:</b> the same pullback stores the same energy, so the launch speed repeats.</li>
+            <li><b>Inspiration:</b> a catapult stores energy, then releases it.</li>
+            <li><b>Procedure:</b> we keep pullback, band and balloon mass the same.</li>
+            <li><b>Blueprint:</b> the elastic bands store the energy.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Momentum</h3>
+          <ul class="plain">
+            <li><b>Goal:</b> the bands push for the same time, so the balloon gets the same momentum.</li>
+            <li><b>Inspiration:</b> a catapult arm pushes the load until release.</li>
+            <li><b>Procedure:</b> the same balloon mass and setup give the same momentum.</li>
+            <li><b>Blueprint:</b> the rail and pouch guide the push.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="procedure">
+      <h2>Procedure</h2>
+      <p>This shows that the pinned launcher lands closer to the target than the handheld one.</p>
+      <h3>Materials</h3>
+      <ul class="plain">
+        <li>Both launchers and the same elastic bands.</li>
+        <li>20 water balloons per launcher, each filled to the same mass on a scale.</li>
+        <li>Tape measure, meter stick, protractor and cones.</li>
+        <li>Safety goggles, a clear open field and a data table.</li>
+      </ul>
+      <h3>Variables</h3>
+      <ul class="plain">
+        <li><b>Changed:</b> the launcher (handheld or pinned).</li>
+        <li><b>Kept the same:</b> angle, pullback, balloon mass, bands and release height.</li>
+        <li><b>Measured:</b> landing distance and sideways miss for each shot.</li>
+      </ul>
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Put on goggles. Make sure nobody stands in front of the launcher.</li>
+        <li>Fill each balloon to the same mass and record it.</li>
+        <li>Run the simulation with the measured k and mass. Place a cone at the predicted landing distance. This is the target.</li>
+        <li>Handheld: set the angle to 45° by eye and pull the pouch back 50 cm. Fire.</li>
+        <li>Measure the distance from the launch line to the landing spot, and how far left or right of the aim line it landed. Record both.</li>
+        <li>Repeat until you have 20 shots.</li>
+        <li>Pinned: put the pin in the 45° hole and pull back to 50 cm on the meter stick. Fire 20 shots and record them the same way.</li>
+        <li>For each launcher, find the average miss from the target, the shots inside 1 m, the average distance and the spread (standard deviation).</li>
+        <li>The goal is met if the pinned launcher has the smaller average miss and the smaller spread.</li>
+      </ol>
+      <details>
+        <summary>Data table (20 shots each)</summary>
+        <table>
+          <thead><tr><th>Shot</th><th class="h">Handheld distance (m)</th><th class="h">Handheld sideways (m)</th><th class="p">Pinned distance (m)</th><th class="p">Pinned sideways (m)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>4 to 19</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>20</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>Average miss (m)</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td></tr>
+            <tr><td>Spread (m)</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+
+    <div class="card" id="blueprint">
+      <h2>Blueprint</h2>
+      <p>The labeled 3D view above is the blueprint. Turn on Labels, then rotate and zoom. A 3D-print file of the modified launcher is also here: <a href="angle-pin-launcher-model.stl" download>angle-pin-launcher-model.stl</a>. It is 1:6 scale, about 217 × 150 × 179 mm, with the pin in the 45° hole. It shows the design and does not work.</p>
+      <ul class="plain">
+        <li><b>Base:</b> holds the launcher still, so no one has to.</li>
+        <li><b>Support post:</b> holds the pivot at the release height.</li>
+        <li><b>Pivot:</b> the rail turns here to change the angle.</li>
+        <li><b>Angle plate:</b> has one hole for each angle.</li>
+        <li><b>Angle pin:</b> locks the rail in a hole, so the angle repeats.</li>
+        <li><b>Rail:</b> guides the balloon, and tilts with the pin.</li>
+        <li><b>Meter stick:</b> sets the same pullback each shot.</li>
+        <li><b>Fork posts and elastic bands:</b> store the energy that launches the balloon.</li>
+        <li><b>Pouch:</b> holds the balloon until release.</li>
+      </ul>
+    </div>
+
     <div class="card">
       <h2>Formulas</h2>
       <p class="note">Where each equation comes from, and how it is derived, is written up on the <a href="equations.html">equations and derivations page</a>.</p>

@@ -59,7 +59,7 @@ td.n{font-family:var(--mono);white-space:nowrap}
     <li><a href="#stroke">6. The launch stroke (force and time)</a></li>
     <li><a href="#flight">7. Flight</a></li>
     <li><a href="#momentum">8. Momentum and impulse</a></li>
-    <li><a href="#accuracy">9. Accuracy test and wobble</a></li>
+    <li><a href="#accuracy">9. Accuracy test, wobble and pullback error</a></li>
   </ol>
 </section>
 
@@ -153,7 +153,7 @@ launches only if x > 2·s_e</div>
     <li>Define s_e = m·g·sinθ / k, the stretch where the two forces cancel. Then s″ = −(k/m)·(s − s_e).</li>
     <li>This is simple harmonic motion about s_e with ω² = k/m. Its solution is s(t) = s_e + A·cos(ω·t). At t = 0 the stretch is x, so A = x − s_e, and the balloon starts at rest, so there is no sine term.</li>
     <li>The balloon leaves when the bands reach rest length, s = 0: cos(ω·t) = −s_e / A, so t_push = arccos(−s_e / A) / ω.</li>
-    <li>The smallest stretch the motion reaches is s_e − A = 2·s_e − x. The bands only get to s = 0 if that is 0 or less, so x ≥ 2·s_e is the launch condition.</li>
+    <li>The smallest stretch the motion reaches is s_e − A = 2·s_e − x. The bands only get to s = 0 with speed left over if that is below 0, so x > 2·s_e is the launch condition. At x = 2·s_e the balloon just reaches rest length with zero speed and does not leave.</li>
     <li>Check against the energy method: at s = 0 the speed is v = ω·√(A² − s_e²) = √((k/m)·(x² − 2·x·s_e)) = √(k·x²/m − 2·g·x·sinθ). It matches section 5.</li>
     <li>Velocity during the stroke is v(t) = −ds/dt = A·ω·sin(ω·t), used by <code>stroke()</code>.</li>
   </ol>
@@ -197,11 +197,12 @@ F_avg = m·v₀ / t_push</div>
 </section>
 
 <section class="card" id="accuracy">
-  <h2>9. Accuracy test and wobble</h2>
+  <h2>9. Accuracy test, wobble and pullback error</h2>
   <div class="eq">lx = R·cosφ      lz = R·sinφ
 Miss = √( (lx − R_target)² + lz² )
 Spread σ = √( Σ(Rᵢ − R̄)² / (n − 1) )
-z = √(−2·ln u₁) · cos(2π·u₂)</div>
+z = √(−2·ln u₁) · cos(2π·u₂)
+θ_shot = θ + z·σ_angle      φ = z·σ_aim      x_shot = x + z·σ_pull</div>
   <h3>Derivation</h3>
   <ol class="steps">
     <li>A left/right aim error φ rotates the landing point away from the aim line. Polar-to-Cartesian conversion gives the forward distance R·cosφ and sideways distance R·sinφ.</li>
@@ -209,6 +210,7 @@ z = √(−2·ln u₁) · cos(2π·u₂)</div>
     <li>Spread is the sample standard deviation of the landing distances: the typical size of the gap between a shot and the average R̄. It divides by n − 1 instead of n because R̄ is estimated from the same data (Bessel's correction).</li>
     <li>Human error in angle, aim and pullback is modeled as a bell curve around the setting. The Box-Muller transform turns two uniform random numbers u₁ and u₂ (between 0 and 1) into one normally distributed number z with mean 0 and standard deviation 1. It works because a 2D bell curve is circularly symmetric: the radius of a random point follows √(−2·ln u₁), and its angle is uniform, 2π·u₂. Taking the x-coordinate gives the cosine.</li>
     <li>That z is multiplied by the wobble size (for example ±5° handheld, ±0.5° pinned) so a handheld launcher scatters more than the pinned one.</li>
+    <li>Pullback error: each shot uses a new pullback x_shot = x + z·σ_pull, with a fresh z. A different x changes the stored energy ½·k·x² (section 3) and so the launch speed v₀ (section 5). A different v₀ changes the range R (section 7). So pullback error spreads the landing distance. Angle error spreads it too, through sinθ and cosθ. Aim error only moves the landing point sideways.</li>
   </ol>
 </section>
 

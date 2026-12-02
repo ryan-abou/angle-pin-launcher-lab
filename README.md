@@ -13,6 +13,14 @@ Live site: https://ryan-abou.github.io/angle-pin-launcher-lab/
 5. **Animated modification.** The pin pulls out, the rail tilts, the pin locks. Step through Load, Release, Flight and Impact.
 6. **Momentum and variables.** Momentum and impulse, with sliders for mass, pullback, band stiffness and release height.
 
+## Project write-up on the site
+
+The page also holds the goal, the inspiration (a catapult), the roles of kinematics, forces, energy and momentum, the procedure with a data table, and the labeled blueprint.
+
+## 3D print
+
+`angle-pin-launcher-model.stl` is a 1:6 scale model of the modified launcher (about 217 × 150 × 179 mm) with the pin in the 45° hole. It shows the design and does not work. It is built from the same dimensions as the 3D view, by a script that is not part of this repo.
+
 ## Physics
 
 - Energy: `½·k·x² = ½·m·v₀² + m·g·x·sinθ`
