@@ -203,6 +203,7 @@ details td{height:28px}
           <div class="kv"><span>Now: band stretch</span><b id="l-s"></b></div>
         </div>
       </div>
+      <h3>Trajectory graph</h3>
       <canvas class="plot" id="plot" aria-label="Side view plot of the balloon path, height against distance"></canvas>
     </div>
 
@@ -219,6 +220,7 @@ details td{height:28px}
         <div class="kv"><span>Stored in the bands</span><b id="r-eel"></b></div>
         <div class="kv"><span>Kinetic at release</span><b id="r-ke0"></b></div>
         <div class="kv"><span>Spent lifting the balloon up the rail</span><b id="r-dg"></b></div>
+        <h3>Energy tracker</h3>
         <div class="ebar" aria-hidden="true"><i id="e-el" style="background:var(--el)"></i><i id="e-ke" style="background:var(--ke)"></i><i id="e-g" style="background:var(--gpe)"></i></div>
         <div class="legend">
           <span><i class="sw" style="background:var(--el)"></i>Elastic <b id="e-el-v"></b></span>
@@ -343,6 +345,12 @@ details td{height:28px}
           </tbody>
         </table>
       </details>
+    </div>
+
+    <div class="card" id="model">
+      <h2>Functional model</h2>
+      <p>The simulation is the functional model. It models the key function: a fixed angle and a fixed pullback give shots that repeat. Launch the pinned and handheld launchers in the Accuracy test to see it.</p>
+      <p>The 3D print in the blueprint section is a display model. It shows the design and does not work.</p>
     </div>
 
     <div class="card" id="blueprint">
@@ -519,8 +527,8 @@ function makeLauncher(kind){
   [-1,1].forEach(function(sg){ setRod(rod(L.sling, 0.02, postMat), V(FORK,-0.07,sg*0.22), V(FORK,0.14,sg*0.22)); });
   L.bands = [rod(L.sling, 0.008, mat.band), rod(L.sling, 0.008, mat.band)];
   L.pouch = box(L.sling, 0.02,0.11,0.13, mat.pouch, 0,0,0);
-  addLabel(L.sling, 0.16,0.02,0.2, 'Elastic bands', '', near, 'r');
-  addLabel(L.pouch, -0.02,0.03,0, 'Pouch + balloon', '', near, 'l');
+  addLabel(L.sling, 0.16,0.02,0.2, 'Elastic bands store energy', '', near, 'r');
+  addLabel(L.pouch, -0.02,0.03,0, 'Pouch holds balloon', '', near, 'l');
 
   if(kind==='pin'){
     box(L.sling, 1.0,0.04,0.10, mat.wood, -0.20,-0.07,0);            // rail, 1 m long
@@ -531,14 +539,14 @@ function makeLauncher(kind){
     L.pinG = new THREE.Group(); L.pinG.position.set(-0.22,-0.07,0); L.sling.add(L.pinG);
     var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,0.19,12), mat.metal); shaft.rotation.x = Math.PI/2; shaft.position.z = 0.019; L.pinG.add(shaft);
     ball(L.pinG, 0.028, mat.pin, 0,0,0.13);
-    addLabel(L.pinG, 0,0,0.15, 'Angle pin', 'mark', near, 'r');
-    addLabel(L.sling, -0.70,-0.07,0, 'Rail', '', near, 'l');
-    L.stickLabel = addLabel(L.sling, -0.45,-0.06,0.054, 'Meter stick', '', near, 'd');
-    addLabel(L.sling, FORK,0.16,0.22, 'Fork posts', '', near);
-    L.aBase = addLabel(L.root, 0.52,0.03,0.45, 'Base', '', near, 'd');
-    L.aPost = addLabel(L.root, 0,0.3,-0.105, 'Support post', '', near, 'r');
-    L.aPivot = addLabel(L.root, 0,P.h,-0.14, 'Pivot', '', near, 'r');
-    L.aPlate = addLabel(L.root, -0.2,P.h-0.2,-0.06, 'Angle plate', '', near, 'l');
+    addLabel(L.pinG, 0,0,0.15, 'Angle pin locks angle', 'mark', near, 'r');
+    addLabel(L.sling, -0.70,-0.07,0, 'Rail guides balloon', '', near, 'l');
+    L.stickLabel = addLabel(L.sling, -0.45,-0.06,0.054, 'Meter stick sets pullback', '', near, 'd');
+    addLabel(L.sling, FORK,0.16,0.22, 'Fork posts hold bands', '', near);
+    L.aBase = addLabel(L.root, 0.52,0.03,0.45, 'Base holds it still', '', near, 'd');
+    L.aPost = addLabel(L.root, 0,0.3,-0.105, 'Support post holds pivot', '', near, 'r');
+    L.aPivot = addLabel(L.root, 0,P.h,-0.14, 'Pivot: rail turns here', '', near, 'r');
+    L.aPlate = addLabel(L.root, -0.2,P.h-0.2,-0.06, 'Angle plate: hole per angle', '', near, 'l');
     L.holeLabels = [0,30,45,60,90].map(function(a){ return {a:a, l:addLabel(L.root, 0,0,0, a+'°', 'hole', function(){ return L.on && labelsOn && cam.dist < 2.3; })}; });
   } else {
     // three people, drawn as simple figures: two hold the handles, one pulls the pouch
@@ -731,7 +739,7 @@ function updatePrediction(){
     L.target.position.set(ideal.R, 0.01, L.lane);
     var sc = mode==='single' ? 0.35 : 1; L.target.scale.set(sc,sc,sc);
     L.targetLabel.el.textContent = mode==='single' ? 'Predicted landing ' + fx(ideal.R,1) + ' m' : (kind==='hand' ? 'Handheld target' : 'Pinned target');
-    if(L.stickLabel) L.stickLabel.el.textContent = 'Meter stick reads ' + Math.round(P.x*100) + ' cm';
+    if(L.stickLabel) L.stickLabel.el.textContent = 'Meter stick: pullback ' + Math.round(P.x*100) + ' cm';
   });
   distLabels.forEach(function(l){ l.obj.position.z = mode==='single' ? -1.4 : 0; });
   fillReadouts(play.shot || ideal);
