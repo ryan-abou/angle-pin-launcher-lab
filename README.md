@@ -8,7 +8,7 @@ Live site: https://ryan-abou.github.io/angle-pin-launcher-lab/
 
 1. **Projectile physics engine.** Launch speed, flight time, peak height and landing distance, with a live path plot.
 2. **Forces and energy tracker.** Force arrows on the balloon and a bar that follows elastic, kinetic and gravitational energy.
-3. **Interactive 3D launcher.** Rotate and zoom a labeled model.
+3. **Interactive 3D launcher.** Rotate and zoom a labeled model. The 3D-print model button swaps in the STL file, drawn at full size.
 4. **Original against modified.** An accuracy test that fires 20 shots from each launcher at the same settings.
 5. **Animated modification.** The pin pulls out, the rail tilts, the pin locks. Step through Load, Release, Flight and Impact.
 6. **Momentum and variables.** Momentum and impulse, with sliders for mass, pullback, band stiffness and release height.
